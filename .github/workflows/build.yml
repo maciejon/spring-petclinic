@@ -1,0 +1,29 @@
+name: Petclinic build
+
+on:
+  push:
+    branches:
+      - ino_dev
+
+jobs:
+  build-and-artifact:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Build
+        run: ./mvnw -B package
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: petclinic-runnable-app
+          path: target/*.jar
